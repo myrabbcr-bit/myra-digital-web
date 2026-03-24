@@ -1,0 +1,76 @@
+---
+// Process.astro — Notre méthode de travail
+const etapes = [
+  {
+    num: '01',
+    titre: 'Découverte',
+    duree: '1-2 jours',
+    desc: 'Un appel pour comprendre votre activité, vos objectifs et votre vision. On définit ensemble le périmètre du projet et le budget.',
+  },
+  {
+    num: '02',
+    titre: 'Design',
+    duree: '3-5 jours',
+    desc: 'Maquette complète dans Figma. Direction artistique, couleurs, typographie, animations. Vous validez avant qu\'on code une seule ligne.',
+  },
+  {
+    num: '03',
+    titre: 'Développement',
+    duree: '1-2 semaines',
+    desc: 'Intégration pixel-perfect, responsive de A à Z, CMS configuré, formulaires testés. Vous avez accès à un lien de prévisualisation à tout moment.',
+  },
+  {
+    num: '04',
+    titre: 'Livraison',
+    duree: '1-2 jours',
+    desc: 'Mise en ligne sur votre domaine, configuration des emails, formation sur le CMS. Votre site est en production et parfaitement optimisé.',
+  },
+];
+---
+
+<section id="process" class="py-32 bg-black">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-16">
+
+    <!-- Header -->
+    <div class="mb-20">
+      <div class="reveal flex items-center gap-4 mb-5">
+        <span class="w-8 h-px bg-white/20"></span>
+        <span class="text-white/30 text-xs font-semibold tracking-[6px] uppercase">Notre méthode</span>
+      </div>
+      <h2 class="reveal reveal-delay-1 text-white font-bold leading-[0.95] tracking-tight"
+        style="font-size: clamp(42px, 5vw, 68px);">
+        De l'idée à la mise<br/>en ligne en 3 semaines.
+      </h2>
+    </div>
+
+    <!-- Étapes -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-white/5">
+      {etapes.map((e, i) => (
+        <div class={`reveal reveal-delay-${i + 1} bg-black p-10 relative group`}>
+
+          <!-- Connecteur ligne (desktop) -->
+          {i < etapes.length - 1 && (
+            <div class="hidden lg:block absolute top-12 right-0 w-px h-6 bg-white/10 translate-x-[0.5px]"></div>
+          )}
+
+          <!-- Numéro -->
+          <div class="mb-8">
+            <span class="text-[10px] font-bold tracking-[4px] uppercase text-white/20">{e.num}</span>
+            <div class="w-8 h-px bg-white/10 mt-3 group-hover:w-16 group-hover:bg-white/30 transition-all duration-500"></div>
+          </div>
+
+          <!-- Contenu -->
+          <h3 class="text-white font-bold text-2xl mb-3">{e.titre}</h3>
+          <p class="text-white/20 text-[10px] font-semibold tracking-[4px] uppercase mb-5">{e.duree}</p>
+          <p class="text-white/40 text-sm leading-relaxed">{e.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Disclaimer délai -->
+    <div class="reveal mt-12 flex items-center gap-4">
+      <span class="w-8 h-px bg-white/10"></span>
+      <p class="text-white/20 text-xs tracking-widest uppercase">Délai moyen constaté sur nos projets</p>
+    </div>
+  </div>
+</section>

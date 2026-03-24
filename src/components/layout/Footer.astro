@@ -1,0 +1,52 @@
+---
+// Footer.astro
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/5 bg-black">
+  <div class="container py-16 md:py-20">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-16">
+
+      <!-- Brand -->
+      <div>
+        <p class="text-white font-bold text-lg tracking-wider uppercase mb-4">
+          Myra Digital Web
+        </p>
+        <p class="text-white/40 text-sm leading-relaxed max-w-xs">
+          Agence web premium. Nous créons des sites sur-mesure qui convertissent et durent.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <p class="text-white/20 text-xs tracking-widest uppercase mb-6">Navigation</p>
+        <ul class="space-y-3">
+          {['Services', 'Projets', 'Process', 'À propos', 'Contact'].map(item => (
+            <li>
+              <a href={`#${item.toLowerCase().replace('à ', '')}`}
+                class="text-white/50 hover:text-white text-sm transition-colors">
+                {item}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <p class="text-white/20 text-xs tracking-widest uppercase mb-6">Contact</p>
+        <a href="mailto:hello@myradigitalweb.com"
+          class="text-white/50 hover:text-white text-sm transition-colors block mb-3">
+          hello@myradigitalweb.com
+        </a>
+        <p class="text-white/30 text-xs">France — Disponible en remote</p>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col md:flex-row items-center justify-between gap-4 pt-8 border-t border-white/5">
+      <p class="text-white/20 text-xs">© {year} Myra Digital Web. Tous droits réservés.</p>
+      <p class="text-white/20 text-xs tracking-widest uppercase">Fait avec passion ✦</p>
+    </div>
+  </div>
+</footer>

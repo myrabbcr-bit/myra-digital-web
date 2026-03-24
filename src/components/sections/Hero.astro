@@ -1,0 +1,100 @@
+---
+// Hero.astro — Section hero plein écran avec vraie photo
+---
+
+<section class="relative min-h-screen flex items-center overflow-hidden">
+
+  <!-- Image de fond -->
+  <div class="absolute inset-0">
+    <img
+      src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1920&q=80&auto=format"
+      alt=""
+      class="w-full h-full object-cover object-center scale-105"
+      id="hero-img"
+      loading="eager"
+    />
+    <!-- Overlay dégradé sombre -->
+    <div class="absolute inset-0 bg-gradient-to-r from-black/95 via-black/75 to-black/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
+  </div>
+
+  <!-- Grain texture subtil -->
+  <div class="absolute inset-0 opacity-[0.03]"
+    style="background-image: url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22><filter id=%22noise%22><feTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22/><feColorMatrix type=%22saturate%22 values=%220%22/></filter><rect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%221%22/></svg>')">
+  </div>
+
+  <!-- Contenu -->
+  <div class="relative z-10 w-full max-w-[1280px] mx-auto px-6 md:px-16 py-32">
+    <div class="max-w-3xl">
+
+      <!-- Eyebrow -->
+      <div class="reveal flex items-center gap-4 mb-8">
+        <span class="w-10 h-px bg-white/40"></span>
+        <span class="text-white/50 text-xs font-semibold tracking-[6px] uppercase">Agence Web Premium — France</span>
+      </div>
+
+      <!-- Titre -->
+      <h1 class="reveal reveal-delay-1 font-bold text-white leading-[0.92] tracking-tight mb-8"
+        style="font-size: clamp(56px, 8vw, 108px);">
+        Votre vision,<br/>
+        notre<br/>
+        <span class="text-white/25">expertise.</span>
+      </h1>
+
+      <!-- Sous-titre -->
+      <p class="reveal reveal-delay-2 text-white/50 leading-relaxed mb-12 max-w-lg"
+        style="font-size: clamp(15px, 1.5vw, 18px);">
+        Nous concevons des sites web sur-mesure qui reflètent l'ambition de votre marque — rapides, sécurisés et conçus pour convertir.
+      </p>
+
+      <!-- CTAs -->
+      <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-start gap-4">
+        <a href="#contact"
+          class="group inline-flex items-center gap-3 px-8 py-4 bg-white text-black text-sm font-bold tracking-[3px] uppercase hover:bg-white/90 transition-all duration-300">
+          Démarrer un projet
+          <svg class="transition-transform group-hover:translate-x-1" width="16" height="8" viewBox="0 0 16 8" fill="none">
+            <path d="M0 4H14M14 4L10 1M14 4L10 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <a href="#projets"
+          class="inline-flex items-center gap-3 text-white/40 hover:text-white text-sm font-medium tracking-[3px] uppercase transition-colors duration-300 py-4">
+          Voir nos projets
+        </a>
+      </div>
+    </div>
+
+    <!-- Stats flottantes en bas -->
+    <div class="reveal reveal-delay-4 hidden lg:flex items-center gap-0 absolute bottom-16 right-16">
+      <div class="px-8 py-5 border-l border-white/10 text-right">
+        <p class="text-white font-bold text-4xl leading-none">10+</p>
+        <p class="text-white/30 text-[10px] tracking-[4px] uppercase mt-2">Projets livrés</p>
+      </div>
+      <div class="px-8 py-5 border-l border-white/10 text-right">
+        <p class="text-white font-bold text-4xl leading-none">100%</p>
+        <p class="text-white/30 text-[10px] tracking-[4px] uppercase mt-2">Satisfaction</p>
+      </div>
+      <div class="px-8 py-5 border-l border-r border-white/10 text-right">
+        <p class="text-white font-bold text-4xl leading-none">3x</p>
+        <p class="text-white/30 text-[10px] tracking-[4px] uppercase mt-2">Plus rapide</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-[fadeIn_1s_1.5s_forwards]">
+    <span class="text-white/20 text-[9px] tracking-[5px] uppercase">Scroll</span>
+    <div class="w-px h-12 bg-gradient-to-b from-white/30 to-transparent animate-pulse"></div>
+  </div>
+</section>
+
+<style>
+  @keyframes fadeIn { to { opacity: 1; } }
+</style>
+
+<script>
+  // Léger parallax sur l'image hero
+  const img = document.getElementById('hero-img');
+  window.addEventListener('scroll', () => {
+    if (img) img.style.transform = `scale(1.05) translateY(${window.scrollY * 0.15}px)`;
+  }, { passive: true });
+</script>

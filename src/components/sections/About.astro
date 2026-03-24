@@ -1,0 +1,63 @@
+---
+// About.astro — À propos de Myra Digital Web
+---
+
+<section id="apropos" class="py-0 bg-[#060606]">
+  <div class="grid grid-cols-1 lg:grid-cols-2 min-h-[680px]">
+
+    <!-- Image côté gauche -->
+    <div class="relative overflow-hidden min-h-[400px] lg:min-h-0">
+      <img
+        src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80&auto=format"
+        alt="Myra — Fondatrice Myra Digital Web"
+        class="w-full h-full object-cover object-center filter brightness-60 saturate-50 hover:brightness-70 transition-all duration-700"
+        loading="lazy"
+      />
+      <div class="absolute inset-0 bg-gradient-to-r from-transparent to-[#060606]"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-[#060606] via-transparent to-transparent lg:hidden"></div>
+
+      <!-- Label sur l'image -->
+      <div class="absolute bottom-8 left-8">
+        <span class="text-white/20 text-[10px] font-semibold tracking-[4px] uppercase">Myra — Fondatrice</span>
+      </div>
+    </div>
+
+    <!-- Contenu côté droit -->
+    <div class="flex flex-col justify-center px-10 md:px-16 py-20">
+
+      <div class="reveal flex items-center gap-4 mb-6">
+        <span class="w-8 h-px bg-white/20"></span>
+        <span class="text-white/30 text-xs font-semibold tracking-[6px] uppercase">À propos</span>
+      </div>
+
+      <h2 class="reveal reveal-delay-1 text-white font-bold leading-[0.95] tracking-tight mb-8"
+        style="font-size: clamp(36px, 4vw, 56px);">
+        Une approche<br/>premium,<br/>
+        <span class="text-white/25">sans compromis.</span>
+      </h2>
+
+      <p class="reveal reveal-delay-2 text-white/50 text-base leading-relaxed mb-6">
+        Myra Digital Web, c'est une agence spécialisée dans la création de sites web haut de gamme. Chaque projet est traité comme une œuvre — du design jusqu'au code, en passant par la performance et la sécurité.
+      </p>
+
+      <p class="reveal reveal-delay-3 text-white/35 text-sm leading-relaxed mb-12">
+        Contrairement aux agences classiques qui livrent des templates, nous construisons des expériences digitales uniques avec les technologies les plus avancées du marché : <span class="text-white/55">Astro, Tailwind CSS, Sanity, Cloudflare</span>.
+      </p>
+
+      <!-- Valeurs -->
+      <div class="reveal reveal-delay-4 grid grid-cols-2 gap-px bg-white/5">
+        {[
+          { label: 'Délai moyen', value: '3 semaines' },
+          { label: 'Satisfaction', value: '100%' },
+          { label: 'Score Lighthouse', value: '95-100' },
+          { label: 'Support inclus', value: '3 mois' },
+        ].map(item => (
+          <div class="bg-[#060606] px-6 py-5">
+            <p class="text-white font-bold text-2xl mb-1">{item.value}</p>
+            <p class="text-white/25 text-[10px] font-medium tracking-[3px] uppercase">{item.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

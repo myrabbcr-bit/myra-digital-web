@@ -1,0 +1,74 @@
+---
+// Temoignages.astro — Avis clients (à alimenter via Sanity plus tard)
+const avis = [
+  {
+    texte: "Myra a transformé notre présence en ligne. Le site est d'une rapidité impressionnante et nos clients nous font régulièrement des compliments. Le résultat dépasse largement nos attentes.",
+    nom: "Sophie Laurent",
+    role: "Gérante, Le Jardin Secret",
+    initiale: "S",
+  },
+  {
+    texte: "Professionnalisme exemplaire du premier rendez-vous à la livraison. Le CMS est si simple que je gère mon contenu seule. Un vrai investissement pour mon cabinet.",
+    nom: "Thomas Mercier",
+    role: "Architecte, Atelier Forma",
+    initiale: "T",
+  },
+  {
+    texte: "Notre taux de conversion a augmenté de 40% en 3 mois grâce au nouveau site. Design épuré, chargement ultra-rapide, formulaires qui fonctionnent. Parfait.",
+    nom: "Clara Benoit",
+    role: "Directrice, Ether Studio",
+    initiale: "C",
+  },
+];
+---
+
+<section class="py-32 bg-[#060606]">
+  <div class="max-w-[1280px] mx-auto px-6 md:px-16">
+
+    <!-- Header -->
+    <div class="mb-16">
+      <div class="reveal flex items-center gap-4 mb-5">
+        <span class="w-8 h-px bg-white/20"></span>
+        <span class="text-white/30 text-xs font-semibold tracking-[6px] uppercase">Témoignages</span>
+      </div>
+      <h2 class="reveal reveal-delay-1 text-white font-bold leading-[0.95] tracking-tight"
+        style="font-size: clamp(42px, 5vw, 68px);">
+        Ce que disent<br/>nos clients.
+      </h2>
+    </div>
+
+    <!-- Grille avis -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/5">
+      {avis.map((a, i) => (
+        <div class={`reveal reveal-delay-${i + 1} bg-[#060606] p-10`}>
+
+          <!-- Étoiles -->
+          <div class="flex gap-1 mb-8">
+            {Array(5).fill(null).map(() => (
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1l1.8 3.6L13 5.4l-3 2.9.7 4.1L7 10.4l-3.7 2L4 8.3 1 5.4l4.2-.8L7 1z"
+                  fill="rgba(255,255,255,0.5)" stroke="rgba(255,255,255,0.5)" stroke-width="0.5"/>
+              </svg>
+            ))}
+          </div>
+
+          <!-- Citation -->
+          <p class="text-white/50 text-sm leading-relaxed mb-10 italic">
+            "{a.texte}"
+          </p>
+
+          <!-- Auteur -->
+          <div class="flex items-center gap-4 border-t border-white/5 pt-6">
+            <div class="w-10 h-10 bg-white/8 flex items-center justify-center text-white/40 font-bold text-sm">
+              {a.initiale}
+            </div>
+            <div>
+              <p class="text-white/70 text-sm font-semibold">{a.nom}</p>
+              <p class="text-white/25 text-xs tracking-wider">{a.role}</p>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

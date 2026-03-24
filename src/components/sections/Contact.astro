@@ -1,0 +1,146 @@
+---
+// Contact.astro — Section CTA + Formulaire de contact
+---
+
+<section id="contact" class="py-32 bg-black relative overflow-hidden">
+
+  <!-- Image de fond très discrète -->
+  <div class="absolute inset-0 opacity-[0.06]">
+    <img
+      src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1600&q=60&auto=format"
+      alt=""
+      class="w-full h-full object-cover"
+      loading="lazy"
+    />
+  </div>
+
+  <div class="relative z-10 max-w-[1280px] mx-auto px-6 md:px-16">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start">
+
+      <!-- Gauche — texte -->
+      <div>
+        <div class="reveal flex items-center gap-4 mb-6">
+          <span class="w-8 h-px bg-white/20"></span>
+          <span class="text-white/30 text-xs font-semibold tracking-[6px] uppercase">Contact</span>
+        </div>
+        <h2 class="reveal reveal-delay-1 text-white font-bold leading-[0.95] tracking-tight mb-8"
+          style="font-size: clamp(42px, 5vw, 68px);">
+          Prêt à créer<br/>quelque chose<br/>
+          <span class="text-white/25">d'exceptionnel ?</span>
+        </h2>
+        <p class="reveal reveal-delay-2 text-white/40 text-base leading-relaxed mb-12 max-w-md">
+          Décrivez votre projet en quelques mots. Nous vous répondons sous 24h avec une première proposition et une estimation.
+        </p>
+
+        <!-- Infos de contact directes -->
+        <div class="reveal reveal-delay-3 space-y-4">
+          <a href="mailto:hello@myradigitalweb.com"
+            class="flex items-center gap-4 text-white/30 hover:text-white/70 transition-colors group">
+            <div class="w-10 h-10 border border-white/10 flex items-center justify-center group-hover:border-white/30 transition-colors">
+              <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+                <rect x="0.5" y="0.5" width="15" height="11" rx="1" stroke="currentColor"/>
+                <path d="M1 1l7 6 7-6" stroke="currentColor" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="text-sm tracking-wider">hello@myradigitalweb.com</span>
+          </a>
+          <div class="flex items-center gap-4 text-white/20">
+            <div class="w-10 h-10 border border-white/10 flex items-center justify-center">
+              <svg width="12" height="16" viewBox="0 0 12 16" fill="none">
+                <path d="M6 0C3.24 0 1 2.24 1 5c0 3.75 5 11 5 11s5-7.25 5-11c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="6" cy="5" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+              </svg>
+            </div>
+            <span class="text-sm tracking-wider">France — Disponible en remote</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Droite — Formulaire -->
+      <div class="reveal reveal-delay-2">
+        <form id="contact-form" class="space-y-0">
+
+          <!-- Nom + Email -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/5">
+            <div class="bg-black">
+              <label class="block text-white/20 text-[10px] font-semibold tracking-[4px] uppercase px-6 pt-5 pb-1">Votre nom</label>
+              <input
+                type="text" name="nom" required
+                placeholder="Marie Dupont"
+                class="w-full bg-transparent px-6 pb-5 text-white text-sm placeholder-white/15 outline-none border-b border-transparent focus:border-white/20 transition-colors"
+              />
+            </div>
+            <div class="bg-black">
+              <label class="block text-white/20 text-[10px] font-semibold tracking-[4px] uppercase px-6 pt-5 pb-1">Email</label>
+              <input
+                type="email" name="email" required
+                placeholder="marie@entreprise.com"
+                class="w-full bg-transparent px-6 pb-5 text-white text-sm placeholder-white/15 outline-none border-b border-transparent focus:border-white/20 transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Projet -->
+          <div class="bg-black border-t border-white/5">
+            <label class="block text-white/20 text-[10px] font-semibold tracking-[4px] uppercase px-6 pt-5 pb-1">Votre projet</label>
+            <input
+              type="text" name="projet"
+              placeholder="Site vitrine pour mon restaurant..."
+              class="w-full bg-transparent px-6 pb-5 text-white text-sm placeholder-white/15 outline-none border-b border-transparent focus:border-white/20 transition-colors"
+            />
+          </div>
+
+          <!-- Message -->
+          <div class="bg-black border-t border-white/5">
+            <label class="block text-white/20 text-[10px] font-semibold tracking-[4px] uppercase px-6 pt-5 pb-1">Message</label>
+            <textarea
+              name="message" rows="4" required
+              placeholder="Décrivez votre projet, vos objectifs, votre budget..."
+              class="w-full bg-transparent px-6 pb-5 text-white text-sm placeholder-white/15 outline-none resize-none border-b border-transparent focus:border-white/20 transition-colors"
+            ></textarea>
+          </div>
+
+          <!-- Turnstile placeholder + Submit -->
+          <div class="bg-black border-t border-white/5 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <!-- Le widget Turnstile sera injecté ici -->
+            <div id="turnstile-widget" class="text-white/15 text-xs tracking-wider">Protection anti-spam activée</div>
+
+            <button type="submit" id="submit-btn"
+              class="group inline-flex items-center gap-3 px-8 py-4 bg-white text-black text-sm font-bold tracking-[3px] uppercase hover:bg-white/90 transition-all duration-300 disabled:opacity-50">
+              <span>Envoyer le message</span>
+              <svg class="transition-transform group-hover:translate-x-1" width="16" height="8" viewBox="0 0 16 8" fill="none">
+                <path d="M0 4H14M14 4L10 1M14 4L10 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Message de confirmation (caché par défaut) -->
+          <div id="success-msg" class="hidden bg-white/5 border border-white/10 p-6">
+            <p class="text-white/70 text-sm">✓ Message envoyé ! Nous vous répondons sous 24h.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Gestion basique du formulaire (à connecter à un Worker Cloudflare + Resend)
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const btn = document.getElementById('submit-btn') as HTMLButtonElement;
+  const msg = document.getElementById('success-msg');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    btn.disabled = true;
+    btn.innerHTML = '<span>Envoi...</span>';
+
+    // TODO: Connecter à /api/contact (Cloudflare Worker) avec Turnstile + Resend
+    // const res = await fetch('/api/contact', { method: 'POST', body: new FormData(form) });
+
+    // Simulation pour l'instant
+    await new Promise(r => setTimeout(r, 1000));
+    form.style.display = 'none';
+    msg?.classList.remove('hidden');
+  });
+</script>
