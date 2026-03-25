@@ -8,5 +8,5 @@ export default defineConfig({
     tailwind(),
     react(),
   ],
-  output: 'hybrid', // Statique par défaut, SSR possible pour les routes dynamiques
+  output: 'static',
 });
